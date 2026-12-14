@@ -1,19 +1,24 @@
 {
-  "name": "Aboriginal Airways",
-  "color": "yellow",
-  "bgcolor": "#cc0000",
-  "aircrafts": {
-    "b737-700": {
-      "name": "Boeing 737-700",
-      "liveries": [
-        {
-          "name": "Aboriginal Airways Standard",
-          "texture": [
-            "https://github.com/bruh0000-sad2/Aboriginal-Airways-Virtual-Airlines/blob/main/Aboriginal-Airways.png?raw=true"
-          ],
-          "credits": "bruh0000-sad2"
+    "name": "Aboriginal Airlines",
+    "color": "#F2C230",
+    "bgcolor": "#171717",
+    "aircrafts": {
+        "25": {
+            "name": "Boeing 777-300ER",
+            "liveries": [
+                {
+                    "name": "Aboriginal Airlines | VH-AAL",
+                    "texture": [
+                        "",
+                        "PASTE_PUBLIC_DIRECT_TEXTURE_IMAGE_URL_HERE"
+                    ],
+                    "credits": "Aboriginal Airlines (original fictional livery)"
+                }
+            ],
+            "labels": [
+                "Specular shader",
+                "Texture"
+            ]
         }
-      ],
-      "labels": [
-        "texture"
-      ]
+    }
+}
