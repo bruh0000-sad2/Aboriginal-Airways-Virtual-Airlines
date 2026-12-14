@@ -1,5 +1,5 @@
 {
-    "name": "Aboriginal Airlines",
+    "name": "Aboriginal Airways",
     "color": "#F2C230",
     "bgcolor": "#171717",
     "aircrafts": {
@@ -7,12 +7,12 @@
             "name": "Boeing 777-300ER",
             "liveries": [
                 {
-                    "name": "Aboriginal Airlines | VH-AAL",
+                    "name": "Aboriginal Airways | VH-AAL",
                     "texture": [
                         "",
                         "https://github.com/bruh0000-sad2/Aboriginal-Airways-Virtual-Airlines/blob/main/043e7b9c-0788-4c16-8a2c-7e5af41bc92d.png?raw=true"
                     ],
-                    "credits": "Aboriginal Airlines (original fictional livery)"
+                    "credits": "Aboriginal Airways"
                 }
             ],
             "labels": [
