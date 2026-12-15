@@ -7,7 +7,7 @@
             "name": "Boeing 737-700",
             "liveries": [
                 {
-                    "name": "Aboriginal Airways | VH-AAL",
+                    "name": "Aboriginal Airways | VH-AAL(737-700)",
                     "texture": [
                         "/models/aircraft/premium/737_700/normal.jpg",
                         "/models/aircraft/premium/737_700/specular.jpg",
