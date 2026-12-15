@@ -7,11 +7,11 @@
             "name": "Boeing 737-700",
             "liveries": [
                 {
-                    "name": "Aboriginal Airways | VH-AAL(737-700)",
+                    "name": "Aboriginal Airways | VH-AAL",
                     "texture": [
                         "/models/aircraft/premium/737_700/normal.jpg",
                         "/models/aircraft/premium/737_700/specular.jpg",
-                        "https://github.com/bruh0000-sad2/Aboriginal-Airways-Virtual-Airlines/blob/main/B737-700%20ABORIGINAL%20AIRLINES.PNG?raw=true"
+                        "https://raw.githubusercontent.com/bruh0000-sad2/Aboriginal-Airways-Virtual-Airlines/main/B737-700%20ABORIGINAL%20AIRLINES.PNG"
                     ],
                     "credits": "Aboriginal Airways"
                 }
