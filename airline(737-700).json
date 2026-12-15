@@ -9,8 +9,8 @@
                 {
                     "name": "Aboriginal Airways | VH-AAL",
                     "texture": [
-                        "/models/aircraft/premium/737_700/normal.jpg",
-                        "/models/aircraft/premium/737_700/specular.jpg",
+                        "",
+                        "",
                         "https://raw.githubusercontent.com/bruh0000-sad2/Aboriginal-Airways-Virtual-Airlines/main/B737-700%20ABORIGINAL%20AIRLINES.PNG"
                     ],
                     "credits": "Aboriginal Airways"
