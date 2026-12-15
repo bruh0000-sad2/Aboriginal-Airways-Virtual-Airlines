@@ -4,29 +4,12 @@
     "bgcolor": "#171717",
     "aircrafts": {
         "777_300": {
-            "name": "Boeing 777-300ER",
+            "name": "Boeing b777-300ER",
             "liveries": [
                 {
                     "name": "Aboriginal Airways | VH-AAL",
                     "texture": [
-                        "https://raw.githubusercontent.com/bruh0000-sad2/Aboriginal-Airways-Virtual-Airlines/main/043e7b9c-0788-4c16-8a2c-7e5af41bc92d.png",
-                        "https://raw.githubusercontent.com/bruh0000-sad2/Aboriginal-Airways-Virtual-Airlines/main/043e7b9c-0788-4c16-8a2c-7e5af41bc92d.png"
-                    ],
-                    "credits": "Aboriginal Airways"
-                }
-            ],
-            "labels": [
-                "Specular shader",
-                "Texture"
-            ]
-        },
-        "25": {
-            "name": "Boeing 777-300ER",
-            "liveries": [
-                {
-                    "name": "Aboriginal Airways | VH-AAL",
-                    "texture": [
-                        "https://raw.githubusercontent.com/bruh0000-sad2/Aboriginal-Airways-Virtual-Airlines/main/043e7b9c-0788-4c16-8a2c-7e5af41bc92d.png",
+                        "/models/aircraft/premium/777_300/specular_0.jpg",
                         "https://raw.githubusercontent.com/bruh0000-sad2/Aboriginal-Airways-Virtual-Airlines/main/043e7b9c-0788-4c16-8a2c-7e5af41bc92d.png"
                     ],
                     "credits": "Aboriginal Airways"
