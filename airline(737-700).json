@@ -1,0 +1,26 @@
+{
+    "name": "Aboriginal Airways",
+    "color": "#F2C230",
+    "bgcolor": "#171717",
+    "aircrafts": {
+        "737_700": {
+            "name": "Boeing 737-700",
+            "liveries": [
+                {
+                    "name": "Aboriginal Airways | VH-AAL",
+                    "texture": [
+                        "/models/aircraft/premium/737_700/normal.jpg",
+                        "/models/aircraft/premium/737_700/specular.jpg",
+                        "https://raw.githubusercontent.com/bruh0000-sad2/Aboriginal-Airways-Virtual-Airlines/main/043e7b9c-0788-4c16-8a2c-7e5af41bc92d.png"
+                    ],
+                    "credits": "Aboriginal Airways"
+                }
+            ],
+            "labels": [
+                "Normal map",
+                "Specular shader",
+                "Texture"
+            ]
+        }
+    }
+}
