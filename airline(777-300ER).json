@@ -3,15 +3,15 @@
   "color": "#F2C230",
   "bgcolor": "#171717",
   "aircrafts": {
-    "4": {
-      "name": "Boeing 737-700",
+    "25": {
+      "name": "Boeing 777-300ER",
       "liveries": [
         {
-          "name": "Aboriginal Airways | VH-AAL (b737-700)",
+          "name": "Aboriginal Airways | VH-AAL (b777-300ER)",
           "texture": [
-            "https://raw.githubusercontent.com/bruh0000-sad2/Aboriginal-Airways-Virtual-Airlines/main/resized-homeworkdirartifactsb737-700_4096x4096.jpg"
+            "https://raw.githubusercontent.com/bruh0000-sad2/Aboriginal-Airways-Virtual-Airlines/refs/heads/main/b777-300er%20(2)%20(1).png"
           ],
-          "credits": "Aboriginal Airways"
+          "credits": "Bruh0000-sad2"
         }
       ],
       "labels": [
