@@ -1,0 +1,22 @@
+{
+  "name": "Aboriginal Airways",
+  "color": "#F2C230",
+  "bgcolor": "#171717",
+  "aircrafts": {
+    "10": {
+      "name": "Airbus A380",
+      "liveries": [
+        {
+          "name": "Aboriginal Airways | VH-AAL (A380)",
+          "texture": [
+            "https://raw.githubusercontent.com/bruh0000-sad2/Aboriginal-Airways-Virtual-Airlines/refs/heads/main/b777-300er%20(2)%20(1).png"
+          ],
+          "credits": "Bruh0000-sad2"
+        }
+      ],
+      "labels": [
+        "Texture"
+      ]
+    }
+  }
+}
