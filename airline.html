@@ -8,8 +8,8 @@
         :root {
             --bg-dark: #120c0a;
             --bg-card: #1f1613;
-            --accent: #f59e0b;        /* Warm Gold / Ochre */
-            --accent-red: #dc2626;    /* Earth Red */
+            --accent: #f59e0b;
+            --accent-red: #dc2626;
             --accent-hover: #d97706;
             --text-main: #fafaf9;
             --text-muted: #a8a29e;
@@ -29,7 +29,6 @@
             line-height: 1.6;
         }
 
-        /* Top Accent Stripe */
         .top-stripe {
             height: 4px;
             background: linear-gradient(90deg, #000000 0%, var(--accent-red) 50%, var(--accent) 100%);
@@ -73,7 +72,7 @@
             transition: color 0.2s;
         }
 
-        .nav-links a:hover {
+        .nav-links a:hover, .nav-links a.active {
             color: var(--accent);
         }
 
@@ -93,6 +92,18 @@
         .btn:hover {
             background: var(--accent-hover);
             color: #000;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--text-main);
         }
 
         /* Hero Section */
@@ -135,18 +146,6 @@
             flex-wrap: wrap;
         }
 
-        .btn-outline {
-            background: transparent;
-            color: var(--text-main);
-            border: 1px solid var(--border);
-        }
-
-        .btn-outline:hover {
-            border-color: var(--accent);
-            background: rgba(245, 158, 11, 0.1);
-            color: var(--text-main);
-        }
-
         /* Stats Bar */
         .stats {
             display: grid;
@@ -182,17 +181,25 @@
             margin: 0 auto;
         }
 
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
         .section-title {
             font-size: 2rem;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.4rem;
         }
 
         .section-sub {
             color: var(--text-muted);
-            margin-bottom: 2.5rem;
         }
 
-        /* Fleet Grid */
+        /* Grid & Cards */
         .fleet-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -362,7 +369,7 @@
         }
 
         @media (max-width: 768px) {
-            .nav-links { display: none; }
+            .nav-links { gap: 1rem; font-size: 0.9rem; }
             .hero h1 { font-size: 2.2rem; }
         }
     </style>
@@ -373,12 +380,12 @@
 
     <!-- Navbar -->
     <nav>
-        <a href="#" class="logo">ABORIGINAL <span>AIRWAYS</span></a>
+        <a href="index.html" class="logo">ABORIGINAL <span>AIRWAYS</span></a>
         <ul class="nav-links">
-            <li><a href="#fleet">Fleet</a></li>
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="fleet.html">Fleet</a></li>
             <li><a href="#routes">Routes</a></li>
             <li><a href="#radar">Live Radar</a></li>
-            <li><a href="#ranks">Pilot Ranks</a></li>
         </ul>
         <button class="btn" onclick="openModal()">Join ABA</button>
     </nav>
@@ -387,5 +394,3 @@
     <header class="hero">
         <div class="badge">ICAO: ABA • CALLSIGN: ABORIGINAL</div>
         <h1>Connecting Country &amp; The World</h1>
-        <p>Welcome to Aboriginal Airways (ABA), an Australian-based GeoFS virtual airline flying domestic routes and global widebody flagships across the world.</p>
-        <div class="hero-buttons">
