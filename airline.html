@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aboriginal Airways (ABA) | GeoFS Virtual Airline</title>
+  <style>
+    
+    :root {
+      --primary: #1c1917;
+      --secondary: #7c2d12;
+      --accent: #d97706;
+      --accent-hover: #b45309;
+      --ochre: #b91c1c;
+      --bg: #fafaf9;
+      --surface: #ffffff;
+      --text: #1c1917;
+      --muted: #57534e;
+      --border: #e7e5e4;
+      --fb: #1877f2;
+      --geofs: #0284c7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    header {
+      background-color: var(--primary);
+      color: #ffffff;
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-bottom: 4px solid var(--accent);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.16);
+    }
+    .brand {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-decoration: none;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .brand-tag {
+      background: var(--ochre);
+      color: #fef3c7;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.2rem 0.5rem;
+      border-radius: 5px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .geofs-tag {
+      background: var(--geofs);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.2rem 0.5rem;
+      border-radius: 5px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+    .brand span.highlight { color: #fbbf24; }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: #e7e5e4;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.94rem;
+      padding: 0.4rem 0.65rem;
+      border-radius: 6px;
+      transition: background 0.2s, color 0.2s;
+    }
+    nav a:hover, nav a.active {
+      color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.14);
+    }
+    .fb-btn {
+      background-color: var(--fb);
+      color: #ffffff !important;
+      padding: 0.45rem 0.95rem;
+      border-radius: 6px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+    }
+    .fb-btn:hover {
+      background-color: #166fe5;
+    }
+    main { flex: 1; }
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 2.5rem 5%;
+    }
+    .btn {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #ffffff;
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn:hover { background-color: var(--accent-hover); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(28, 25, 23, 0.05);
+    }
+    .badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.5rem;
+    }
+    .badge-geofs {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+    footer {
+      background-color: var(--primary);
+      color: #d6d3d1;
+      padding: 2rem 5%;
+      margin-top: 3rem;
+      font-size: 0.9rem;
+      border-top: 3px solid var(--ochre);
+    }
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-links {
+      display: flex;
+      gap: 1.25rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      color: #f5f5f4;
+      text-decoration: none;
+    }
+    .footer-links a:hover { text-decoration: underline; }
+
+    .hero {
+      background: linear-gradient(135deg, #1c1917 0%, #7c2d12 55%, #b45309 100%);
+      color: #ffffff;
+      padding: 4.5rem 5% 5.5rem;
+      text-align: center;
+    }
+    .callsign-pill {
+      display: inline-block;
+      background: rgba(251, 191, 36, 0.18);
+      border: 1px solid #fbbf24;
+      color: #fde68a;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      padding: 0.35rem 0.95rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      font-size: 2.75rem;
+      margin-bottom: 0.75rem;
+      line-height: 1.2;
+    }
+    .hero p {
+      font-size: 1.15rem;
+      color: #fef3c7;
+      max-width: 680px;
+      margin: 0 auto 2rem;
+    }
+    .dispatch-box {
+      background: #ffffff;
+      color: var(--text);
+      max-width: 980px;
+      margin: -3rem auto 2.5rem;
+      padding: 1.75rem;
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(28, 25, 23, 0.15);
+      border: 1px solid var(--border);
+    }
+    .dispatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 1rem;
+      align-items: end;
+    }
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+      text-transform: uppercase;
+    }
+    .field select, .field input {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid #d6d3d1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #fafaf9;
+    }
+    .briefing-output {
+      margin-top: 1.15rem;
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+      background: #1c1917;
+      color: #fef3c7;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9rem;
+      display: none;
+    }
+    .section-title {
+      font-size: 1.7rem;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 1.75rem;
+    }
+    .social-banner {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin-top: 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .apply-card {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  
+  <header>
+    <a href="airline.html" class="brand">
+      &#9992; Aboriginal <span class="highlight">Airways</span>
+      <span class="brand-tag">ABA &bull; DREAMTIME</span>
+      <span class="geofs-tag">GeoFS VA</span>
+    </a>
+    <nav>
+      <a href="airline.html" class="active">Home</a>
+      <a href="fleet.html" class="">Our Fleet</a>
+      <a href="route.html" class="">Our Routes</a>
+      <a href="facebook.html" class="">Community</a>
+      <a href="https://m.facebook.com/groups/116193569912072/" target="_blank" rel="noopener noreferrer" class="fb-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+        Facebook Group
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="callsign-pill">GeoFS Virtual Airline &bull; ICAO: ABA &bull; Callsign: DREAMTIME</div>
+      <h1>Aboriginal Airways Virtual</h1>
+      <p>Fly Australian domestic sectors and Asia-Pacific widebody routes in GeoFS under official callsign <strong>DREAMTIME</strong>.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <a href="route.html" class="btn">View GeoFS Route Map</a>
+        <a href="fleet.html" class="btn" style="background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.35);">Inspect GeoFS Fleet</a>
+        <a href="https://m.facebook.com/groups/116193569912072/" target="_blank" rel="noopener noreferrer" class="fb-btn" style="padding:0.75rem 1.4rem;font-size:0.98rem;">Join Pilot Facebook Group &#8599;</a>
+      </div>
+    </section>
+
+    <div class="container" style="padding-top: 0;">
+      <div class="dispatch-box">
+        <div style="font-weight:800;color:var(--primary);margin-bottom:0.85rem;font-size:1.05rem;">&#128225; GeoFS Flight Dispatch &amp; Callsign Generator</div>
+        <form id="dispatchForm" class="dispatch-grid">
+          <div class="field">
+            <label for="routeSelect">ABA Sector</label>
+            <select id="routeSelect">
+              <option value="YMML - YSSY|ABA101|B737-700|FL350">Melbourne (YMML) &rarr; Sydney (YSSY)</option>
+              <option value="YSSY - YBBN|ABA204|B737-700|FL370">Sydney (YSSY) &rarr; Brisbane (YBBN)</option>
+              <option value="YSSY - YBCS|ABA310|B737-700|FL380">Sydney (YSSY) &rarr; Cairns (YBCS)</option>
+              <option value="YPPH - VHHH|ABA801|A350 / B777-300ER|FL390">Perth (YPPH) &rarr; Hong Kong (VHHH)</option>
+              <option value="YPDN - RKSI|ABA905|A350 / A380|FL400">Darwin (YPDN) &rarr; South Korea (RKSI)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="aircraftPick">GeoFS Aircraft</label>
+            <select id="aircraftPick">
+              <option value="Boeing 737-700">Boeing 737-700</option>
+              <option value="Boeing 777-300ER">Boeing 777-300ER</option>
+              <option value="Airbus A350">Airbus A350</option>
+              <option value="Airbus A380">Airbus A380</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pilotName">GeoFS Username</label>
+            <input type="text" id="pilotName" placeholder="e.g. Dreamtime01" required />
+          </div>
+          <div class="field">
+            <button type="submit" class="btn" style="width: 100%;">Generate Flight Plan</button>
+          </div>
+        </form>
+        <div id="briefingOutput" class="briefing-output"></div>
+      </div>
+
+      <h2 class="section-title">How to Fly with Aboriginal Airways in GeoFS</h2>
+      <p class="section-sub">Set your multiplayer callsign in GeoFS and log your flights with our Facebook crew.</p>
+      <div class="grid">
+        <div class="card">
+          <span class="badge badge-geofs">Step 1 &bull; GeoFS Setup</span>
+          <h3>Set Callsign: DREAMTIME</h3>
+          <p style="color:var(--muted);font-size:0.93rem;margin-top:0.4rem;">Open GeoFS Options &rarr; Multiplayer and set your callsign format to <strong>DREAMTIME [Flight #]</strong> (e.g., <code>DREAMTIME 101</code>) so ATC and fellow ABA pilots can spot you on the radar.</p>
+        </div>
+        <div class="card">
+          <span class="badge">Step 2 &bull; Fleet &amp; Routes</span>
+          <h3>Choose Approved Aircraft</h3>
+          <p style="color:var(--muted);font-size:0.93rem;margin-top:0.4rem;">Fly our <strong>B737-700</strong> on domestic east-coast hops or take the <strong>B777-300ER</strong>, <strong>A350</strong>, and <strong>A380</strong> out of Perth and Darwin to Asia.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-geofs">Step 3 &bull; PIREP &amp; Crew</span>
+          <h3>Log Flights on Facebook</h3>
+          <p style="color:var(--muted);font-size:0.93rem;margin-top:0.4rem;">Post your landing screenshots and flight logs in our official <a href="https://m.facebook.com/groups/116193569912072/" target="_blank" rel="noopener noreferrer" style="color:var(--fb);font-weight:600;">Facebook Group</a> to earn pilot ranks.</p>
+        </div>
+      </div>
+
+      <div class="apply-card">
+        <h3 style="color:var(--primary);margin-bottom:0.35rem;">Quick GeoFS Pilot Roster Sign-Up</h3>
+        <p style="color:var(--muted);font-size:0.93rem;margin-bottom:1rem;">New to Aboriginal Airways (ABA)? Generate your pilot badge below and join our Facebook group to get approved.</p>
+        <form id="pilotApplyForm" style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;">
+          <input type="text" id="newPilotUser" placeholder="Your GeoFS Multiplayer Name" required style="padding:0.65rem 0.85rem;border:1px solid #d6d3d1;border-radius:8px;min-width:220px;" />
+          <select id="homeBase" style="padding:0.65rem 0.85rem;border:1px solid #d6d3d1;border-radius:8px;background:#fff;">
+            <option value="Melbourne (YMML)">Hub: Melbourne (YMML)</option>
+            <option value="Sydney (YSSY)">Hub: Sydney (YSSY)</option>
+            <option value="Perth (YPPH)">Hub: Perth (YPPH)</option>
+            <option value="Darwin (YPDN)">Hub: Darwin (YPDN)</option>
+          </select>
+          <button type="submit" class="btn">Create Pilot Callsign</button>
+        </form>
+        <div id="pilotBadgeMsg" style="margin-top:0.85rem;font-weight:600;color:#065f46;display:none;"></div>
+      </div>
+
+      <div class="social-banner">
+        <div>
+          <h3 style="color:#1e3a8a;margin-bottom:0.25rem;">Aboriginal Airways Official GeoFS Facebook Group</h3>
+          <p style="color:#475569;font-size:0.95rem;">Join group flights, ATC events, liveries, and pilot promotions at <strong>m.facebook.com/groups/116193569912072/</strong>.</p>
+        </div>
+        <a href="https://m.facebook.com/groups/116193569912072/" target="_blank" rel="noopener noreferrer" class="fb-btn" style="padding:0.75rem 1.25rem;">Open Facebook Group &#8599;</a>
+      </div>
+    </div>
+  </main>
+  
+  <footer>
+    <div class="footer-inner">
+      <div>&copy; 2026 Aboriginal Airways Virtual (ABA) &bull; GeoFS Callsign: <strong>DREAMTIME</strong>.</div>
+      <div class="footer-links">
+        <a href="airline.html">Home</a>
+        <a href="fleet.html">Our Fleet</a>
+        <a href="route.html">Our Routes</a>
+        <a href="facebook.html">Facebook Hub</a>
+        <a href="https://m.facebook.com/groups/116193569912072/" target="_blank" rel="noopener noreferrer">Official Facebook Group</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('dispatchForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const [icaoPair, fltNum, recEquip, cruise] = document.getElementById('routeSelect').value.split('|');
+      const acft = document.getElementById('aircraftPick').value;
+      const pilot = document.getElementById('pilotName').value.trim();
+      const out = document.getElementById('briefingOutput');
+      const numericPart = fltNum.replace('ABA', '');
+      out.innerHTML = `<strong>GEOFS DISPATCH RELEASE // CALLSIGN: DREAMTIME ${numericPart}</strong><br/>` +
+                      `PILOT: ${pilot} | ROUTE: ${icaoPair} | AIRCRAFT: ${acft} (Standard: ${recEquip}) | CRUISE: ${cruise}<br/>` +
+                      `TIP: Set GeoFS Multiplayer Callsign to <strong>DREAMTIME ${numericPart}</strong> and share your arrival screenshot in the ABA Facebook Group.`;
+      out.style.display = 'block';
+    });
+
+    document.getElementById('pilotApplyForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const user = document.getElementById('newPilotUser').value.trim();
+      const hub = document.getElementById('homeBase').value;
+      const randId = Math.floor(100 + Math.random() * 899);
+      const msg = document.getElementById('pilotBadgeMsg');
+      msg.innerHTML = `Welcome aboard, <strong>${user}</strong>! Your assigned GeoFS callsign is <strong>DREAMTIME ${randId}</strong> based at ${hub}. Post this callsign in our <a href="https://m.facebook.com/groups/116193569912072/" target="_blank" rel="noopener noreferrer" style="color:#1877f2;">Facebook Group</a> to complete onboarding!`;
+      msg.style.display = 'block';
+    });
+  </script>
+</body>
+</html>

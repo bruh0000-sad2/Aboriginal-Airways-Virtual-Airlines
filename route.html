@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aboriginal Airways (ABA) | GeoFS Route Network</title>
+  <style>
+    
+    :root {
+      --primary: #1c1917;
+      --secondary: #7c2d12;
+      --accent: #d97706;
+      --accent-hover: #b45309;
+      --ochre: #b91c1c;
+      --bg: #fafaf9;
+      --surface: #ffffff;
+      --text: #1c1917;
+      --muted: #57534e;
+      --border: #e7e5e4;
+      --fb: #1877f2;
+      --geofs: #0284c7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    header {
+      background-color: var(--primary);
+      color: #ffffff;
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-bottom: 4px solid var(--accent);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.16);
+    }
+    .brand {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-decoration: none;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .brand-tag {
+      background: var(--ochre);
+      color: #fef3c7;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.2rem 0.5rem;
+      border-radius: 5px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .geofs-tag {
+      background: var(--geofs);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.2rem 0.5rem;
+      border-radius: 5px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+    .brand span.highlight { color: #fbbf24; }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: #e7e5e4;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.94rem;
+      padding: 0.4rem 0.65rem;
+      border-radius: 6px;
+      transition: background 0.2s, color 0.2s;
+    }
+    nav a:hover, nav a.active {
+      color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.14);
+    }
+    .fb-btn {
+      background-color: var(--fb);
+      color: #ffffff !important;
+      padding: 0.45rem 0.95rem;
+      border-radius: 6px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+    }
+    .fb-btn:hover {
+      background-color: #166fe5;
+    }
+    main { flex: 1; }
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 2.5rem 5%;
+    }
+    .btn {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #ffffff;
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn:hover { background-color: var(--accent-hover); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(28, 25, 23, 0.05);
+    }
+    .badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.5rem;
+    }
+    .badge-geofs {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+    footer {
+      background-color: var(--primary);
+      color: #d6d3d1;
+      padding: 2rem 5%;
+      margin-top: 3rem;
+      font-size: 0.9rem;
+      border-top: 3px solid var(--ochre);
+    }
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-links {
+      display: flex;
+      gap: 1.25rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      color: #f5f5f4;
+      text-decoration: none;
+    }
+    .footer-links a:hover { text-decoration: underline; }
+
+    .page-banner {
+      background: linear-gradient(135deg, #1c1917 0%, #7c2d12 100%);
+      color: #ffffff;
+      padding: 3rem 5%;
+    }
+    .page-banner h1 { font-size: 2.25rem; margin-bottom: 0.4rem; }
+    .page-banner p { color: #fef3c7; max-width: 720px; }
+    .filter-bar {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .route-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .route-cities {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .route-meta {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .map-box {
+      background: #1c1917;
+      color: #fafaf9;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      border: 1px solid #44403c;
+    }
+  </style>
+</head>
+<body>
+  
+  <header>
+    <a href="airline.html" class="brand">
+      &#9992; Aboriginal <span class="highlight">Airways</span>
+      <span class="brand-tag">ABA &bull; DREAMTIME</span>
+      <span class="geofs-tag">GeoFS VA</span>
+    </a>
+    <nav>
+      <a href="airline.html" class="">Home</a>
+      <a href="fleet.html" class="">Our Fleet</a>
+      <a href="route.html" class="active">Our Routes</a>
+      <a href="facebook.html" class="">Community</a>
+      <a href="https://m.facebook.com/groups/116193569912072/" target="_blank" rel="noopener noreferrer" class="fb-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+        Facebook Group
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div style="max-width:1140px;margin:0 auto;">
+        <h1>GeoFS Virtual Route Network</h1>
+        <p>Official ICAO airport pairs for <strong>Aboriginal Airways (ABA)</strong> &bull; Radio Callsign: <strong>DREAMTIME</strong>.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="map-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem;">
+          <h2 style="font-size:1.25rem;">ABA GeoFS ICAO Sector Map</h2>
+          <span style="font-size:0.85rem;color:#fde68a;">Callsign: DREAMTIME &bull; 5 Scheduled Routes</span>
+        </div>
+        <svg viewBox="0 0 800 250" width="100%" height="auto" style="background:#292524;border-radius:8px;">
+          <!-- International Arcs -->
+          <path d="M 245 185 Q 200 105 215 48" stroke="#fbbf24" stroke-width="2.5" fill="none" stroke-dasharray="6 4"/>
+          <path d="M 415 110 Q 445 65 465 38" stroke="#38bdf8" stroke-width="2.5" fill="none" stroke-dasharray="6 4"/>
+          <!-- Domestic East Coast Lines -->
+          <path d="M 525 210 L 560 185 L 575 155" stroke="#f87171" stroke-width="2.8" fill="none"/>
+          <path d="M 560 185 Q 535 145 525 112" stroke="#f87171" stroke-width="2.8" fill="none"/>
+          <!-- Nodes -->
+          <circle cx="525" cy="210" r="7" fill="#fbbf24"/><text x="468" y="230" fill="#fff" font-size="12" font-weight="bold">Melbourne (YMML)</text>
+          <circle cx="560" cy="185" r="7" fill="#fbbf24"/><text x="573" y="189" fill="#fff" font-size="12" font-weight="bold">Sydney (YSSY)</text>
+          <circle cx="575" cy="155" r="6" fill="#fbbf24"/><text x="588" y="159" fill="#fff" font-size="12" font-weight="bold">Brisbane (YBBN)</text>
+          <circle cx="525" cy="112" r="6" fill="#fbbf24"/><text x="537" y="115" fill="#fff" font-size="12" font-weight="bold">Cairns (YBCS)</text>
+          <circle cx="415" cy="110" r="7" fill="#38bdf8"/><text x="330" y="114" fill="#fff" font-size="12" font-weight="bold">Darwin (YPDN)</text>
+          <circle cx="245" cy="185" r="7" fill="#fbbf24"/><text x="165" y="205" fill="#fff" font-size="12" font-weight="bold">Perth (YPPH)</text>
+          <circle cx="215" cy="48" r="7" fill="#fbbf24"/><text x="155" y="32" fill="#fde68a" font-size="12" font-weight="bold">Hong Kong (VHHH)</text>
+          <circle cx="465" cy="38" r="7" fill="#38bdf8"/><text x="478" y="42" fill="#bae6fd" font-size="12" font-weight="bold">South Korea (RKSI)</text>
+        </svg>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterRoutes('all', this)">All GeoFS Routes (5)</button>
+        <button class="filter-btn" onclick="filterRoutes('domestic', this)">Domestic Australia (3)</button>
+        <button class="filter-btn" onclick="filterRoutes('international', this)">International Asia-Pacific (2)</button>
+      </div>
+
+      <div id="routeList">
+        <div class="card route-card" data-region="domestic">
+          <div>
+            <span class="badge">Domestic &bull; ~380 NM</span>
+            <div class="route-cities">Melbourne (YMML) &harr; Sydney (YSSY)</div>
+            <div class="route-meta">Callsign: <strong>DREAMTIME 101 / 102</strong> &bull; Flight Time: ~1h 25m &bull; Cruise: FL350</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-weight:700;color:var(--primary);">Boeing 737-700</div>
+            <a href="airline.html" class="btn" style="padding:0.45rem 1rem;font-size:0.88rem;margin-top:0.4rem;">Dispatch Sector</a>
+          </div>
+        </div>
+
+        <div class="card route-card" data-region="domestic">
+          <div>
+            <span class="badge">Domestic &bull; ~405 NM</span>
+            <div class="route-cities">Sydney (YSSY) &harr; Brisbane (YBBN)</div>
+            <div class="route-meta">Callsign: <strong>DREAMTIME 204 / 205</strong> &bull; Flight Time: ~1h 30m &bull; Cruise: FL370</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-weight:700;color:var(--primary);">Boeing 737-700</div>
+            <a href="airline.html" class="btn" style="padding:0.45rem 1rem;font-size:0.88rem;margin-top:0.4rem;">Dispatch Sector</a>
+          </div>
+        </div>
+
+        <div class="card route-card" data-region="domestic">
+          <div>
+            <span class="badge">Domestic &bull; ~1,060 NM</span>
+            <div class="route-cities">Sydney (YSSY) &harr; Cairns (YBCS)</div>
+            <div class="route-meta">Callsign: <strong>DREAMTIME 310 / 311</strong> &bull; Flight Time: ~3h 05m &bull; Cruise: FL380</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-weight:700;color:var(--primary);">Boeing 737-700</div>
+            <a href="airline.html" class="btn" style="padding:0.45rem 1rem;font-size:0.88rem;margin-top:0.4rem;">Dispatch Sector</a>
+          </div>
+        </div>
+
+        <div class="card route-card" data-region="international">
+          <div>
+            <span class="badge badge-geofs">International &bull; ~3,255 NM</span>
+            <div class="route-cities">Perth (YPPH) &harr; Hong Kong (VHHH)</div>
+            <div class="route-meta">Callsign: <strong>DREAMTIME 801 / 802</strong> &bull; Flight Time: ~7h 45m &bull; Cruise: FL390</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-weight:700;color:var(--primary);">Airbus A350 / Boeing 777-300ER</div>
+            <a href="airline.html" class="btn" style="padding:0.45rem 1rem;font-size:0.88rem;margin-top:0.4rem;">Dispatch Sector</a>
+          </div>
+        </div>
+
+        <div class="card route-card" data-region="international">
+          <div>
+            <span class="badge badge-geofs">International &bull; ~2,930 NM</span>
+            <div class="route-cities">Darwin (YPDN) &harr; South Korea (RKSI)</div>
+            <div class="route-meta">Callsign: <strong>DREAMTIME 905 / 906</strong> &bull; Flight Time: ~6h 50m &bull; Cruise: FL400</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-weight:700;color:var(--primary);">Airbus A350 / Airbus A380</div>
+            <a href="airline.html" class="btn" style="padding:0.45rem 1rem;font-size:0.88rem;margin-top:0.4rem;">Dispatch Sector</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  
+  <footer>
+    <div class="footer-inner">
+      <div>&copy; 2026 Aboriginal Airways Virtual (ABA) &bull; GeoFS Callsign: <strong>DREAMTIME</strong>.</div>
+      <div class="footer-links">
+        <a href="airline.html">Home</a>
+        <a href="fleet.html">Our Fleet</a>
+        <a href="route.html">Our Routes</a>
+        <a href="facebook.html">Facebook Hub</a>
+        <a href="https://m.facebook.com/groups/116193569912072/" target="_blank" rel="noopener noreferrer">Official Facebook Group</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function filterRoutes(region, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.route-card').forEach(card => {
+        if (region === 'all' || card.dataset.region === region) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
