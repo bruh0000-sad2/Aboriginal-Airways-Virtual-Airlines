@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aboriginal Airways (ABA) | Our Fleet</title>
+  <style>
+    
+    :root {
+      --primary: #1c1917;
+      --secondary: #7c2d12;
+      --accent: #d97706;
+      --accent-hover: #b45309;
+      --ochre: #b91c1c;
+      --bg: #fafaf9;
+      --surface: #ffffff;
+      --text: #1c1917;
+      --muted: #57534e;
+      --border: #e7e5e4;
+      --fb: #1877f2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    header {
+      background-color: var(--primary);
+      color: #ffffff;
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-bottom: 4px solid var(--accent);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.16);
+    }
+    .brand {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-decoration: none;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .brand-tag {
+      background: var(--ochre);
+      color: #fef3c7;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.2rem 0.5rem;
+      border-radius: 5px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .brand span.highlight { color: #fbbf24; }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: #e7e5e4;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 0.4rem 0.65rem;
+      border-radius: 6px;
+      transition: background 0.2s, color 0.2s;
+    }
+    nav a:hover, nav a.active {
+      color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.14);
+    }
+    .fb-btn {
+      background-color: var(--fb);
+      color: #ffffff !important;
+      padding: 0.45rem 0.95rem;
+      border-radius: 6px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+    }
+    .fb-btn:hover {
+      background-color: #166fe5;
+    }
+    main { flex: 1; }
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 2.5rem 5%;
+    }
+    .btn {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #ffffff;
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn:hover { background-color: var(--accent-hover); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(28, 25, 23, 0.05);
+    }
+    .badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.5rem;
+    }
+    footer {
+      background-color: var(--primary);
+      color: #d6d3d1;
+      padding: 2rem 5%;
+      margin-top: 3rem;
+      font-size: 0.9rem;
+      border-top: 3px solid var(--ochre);
+    }
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-links {
+      display: flex;
+      gap: 1.25rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      color: #f5f5f4;
+      text-decoration: none;
+    }
+    .footer-links a:hover { text-decoration: underline; }
+
+    .page-banner {
+      background: linear-gradient(135deg, #1c1917 0%, #7c2d12 100%);
+      color: #ffffff;
+      padding: 3rem 5%;
+    }
+    .page-banner h1 { font-size: 2.25rem; margin-bottom: 0.4rem; }
+    .page-banner p { color: #fef3c7; max-width: 700px; }
+    .aircraft-art {
+      background: linear-gradient(135deg, #fef3c7 0%, #f5f5f4 100%);
+      border-radius: 10px;
+      padding: 1.35rem;
+      margin-bottom: 1.25rem;
+      text-align: center;
+      border: 1px solid #fde68a;
+    }
+    .spec-list {
+      list-style: none;
+      margin-top: 1rem;
+      border-top: 1px solid var(--border);
+      padding-top: 0.75rem;
+    }
+    .spec-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.4rem 0;
+      font-size: 0.9rem;
+      border-bottom: 1px dashed var(--border);
+    }
+    .spec-list li:last-child { border-bottom: none; }
+    .spec-label { color: var(--muted); }
+    .spec-val { font-weight: 700; color: var(--primary); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(28, 25, 23, 0.05);
+      margin-top: 1.25rem;
+    }
+    th, td {
+      padding: 0.9rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+    th {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  
+  <header>
+    <a href="airline.html" class="brand">
+      &#9992; Aboriginal <span class="highlight">Airways</span>
+      <span class="brand-tag">ABA &bull; DREAMTIME</span>
+    </a>
+    <nav>
+      <a href="airline.html" class="">Home</a>
+      <a href="fleet.html" class="active">Our Fleet</a>
+      <a href="route.html" class="">Our Routes</a>
+      <a href="facebook.html" class="">Community</a>
+      <a href="https://m.facebook.com/groups/116193569912072/" target="_blank" rel="noopener noreferrer" class="fb-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+        Facebook Group
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div style="max-width:1140px;margin:0 auto;">
+        <h1>Aboriginal Airways Fleet</h1>
+        <p>Operating under ICAO code <strong>ABA</strong> (Callsign: <strong>DREAMTIME</strong>), our 4-type fleet spans nimble domestic twinjets to high-capacity international double-deckers.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="grid">
+        <div class="card">
+          <div class="aircraft-art">
+            <svg width="170" height="50" viewBox="0 0 240 70" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Boeing 737-700">
+              <path d="M32 42 H182 L206 25 H195 L176 37 H115 L88 18 H76 L96 37 H48 L35 28 H28 L32 42 Z" fill="#1c1917"/>
+              <circle cx="130" cy="45" r="5" fill="#d97706"/>
+              <path d="M52 39 H168" stroke="#b91c1c" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <span class="badge">Domestic Backbone</span>
+          <h2>Boeing 737-700</h2>
+          <p style="color:var(--muted);font-size:0.92rem;margin-top:0.4rem;">Reliable narrowbody jet powering our frequent east-coast and tropical Queensland routes.</p>
+          <ul class="spec-list">
+            <li><span class="spec-label">Primary Role</span><span class="spec-val">Domestic Australia</span></li>
+            <li><span class="spec-label">Seating</span><span class="spec-val">138 (12 Business / 126 Economy)</span></li>
+            <li><span class="spec-label">Range</span><span class="spec-val">5,570 km</span></li>
+            <li><span class="spec-label">Key Routes</span><span class="spec-val">MEL-SYD, SYD-BNE, SYD-CNS</span></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="aircraft-art">
+            <svg width="170" height="50" viewBox="0 0 240 70" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Boeing 777-300ER">
+              <path d="M18 42 H196 L226 20 H214 L190 36 H112 L76 11 H63 L86 36 H36 L20 25 H12 L18 42 Z" fill="#7c2d12"/>
+              <circle cx="132" cy="46" r="6" fill="#fbbf24"/>
+              <path d="M44 38 H180" stroke="#ffffff" stroke-width="2" stroke-dasharray="4 3"/>
+            </svg>
+          </div>
+          <span class="badge">Long-Haul Twinjet</span>
+          <h2>Boeing 777-300ER</h2>
+          <p style="color:var(--muted);font-size:0.92rem;margin-top:0.4rem;">High-thrust widebody airliner delivering strong cargo and passenger capacity across the Asia-Pacific.</p>
+          <ul class="spec-list">
+            <li><span class="spec-label">Primary Role</span><span class="spec-val">International Long-Haul</span></li>
+            <li><span class="spec-label">Seating</span><span class="spec-val">350 (42 Business / 308 Economy)</span></li>
+            <li><span class="spec-label">Range</span><span class="spec-val">13,650 km</span></li>
+            <li><span class="spec-label">Key Routes</span><span class="spec-val">PER-HKG, DRW-ICN</span></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="aircraft-art">
+            <svg width="170" height="50" viewBox="0 0 240 70" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Airbus A350">
+              <path d="M20 42 H195 L225 22 H212 L190 36 H110 L75 10 H62 L85 36 H35 L20 26 H12 L20 42 Z" fill="#1c1917"/>
+              <circle cx="135" cy="46" r="6" fill="#d97706"/>
+              <path d="M45 38 H180" stroke="#fbbf24" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <span class="badge">Next-Gen Composite</span>
+          <h2>Airbus A350</h2>
+          <p style="color:var(--muted);font-size:0.92rem;margin-top:0.4rem;">Ultra-quiet carbon-fibre widebody with lower cabin altitude and full-flat Dreamtime Business Suites.</p>
+          <ul class="spec-list">
+            <li><span class="spec-label">Primary Role</span><span class="spec-val">International Trunk</span></li>
+            <li><span class="spec-label">Seating</span><span class="spec-val">315 (36 Business / 279 Economy)</span></li>
+            <li><span class="spec-label">Range</span><span class="spec-val">15,000 km</span></li>
+            <li><span class="spec-label">Key Routes</span><span class="spec-val">PER-HKG, DRW-ICN</span></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="aircraft-art">
+            <svg width="170" height="50" viewBox="0 0 240 70" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Airbus A380">
+              <path d="M16 44 H198 L230 18 H216 L192 34 H110 L72 8 H58 L84 34 H32 L16 24 H10 L16 44 Z" fill="#b91c1c"/>
+              <circle cx="126" cy="47" r="5" fill="#fbbf24"/>
+              <circle cx="142" cy="47" r="5" fill="#fbbf24"/>
+              <path d="M40 36 H184" stroke="#fef3c7" stroke-width="2"/>
+            </svg>
+          </div>
+          <span class="badge">Superjumbo Flagship</span>
+          <h2>Airbus A380</h2>
+          <p style="color:var(--muted);font-size:0.92rem;margin-top:0.4rem;">Full-length double-deck flagship offering First Suites, an onboard lounge, and high-capacity Asia service.</p>
+          <ul class="spec-list">
+            <li><span class="spec-label">Primary Role</span><span class="spec-val">High-Capacity Flagship</span></li>
+            <li><span class="spec-label">Seating</span><span class="spec-val">485 (14 First / 70 Bus / 401 Econ)</span></li>
+            <li><span class="spec-label">Range</span><span class="spec-val">14,800 km</span></li>
+            <li><span class="spec-label">Key Routes</span><span class="spec-val">DRW-ICN, PER-HKG</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 style="margin-top:2.75rem;color:var(--primary);">ABA Fleet Specifications Summary</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Aircraft Type</th>
+            <th>Category</th>
+            <th>Engines</th>
+            <th>Cruise Speed</th>
+            <th>Assigned Routes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Boeing 737-700</strong></td>
+            <td>Narrowbody</td>
+            <td>2x CFM56-7B</td>
+            <td>828 km/h</td>
+            <td>Melbourne–Sydney, Sydney–Brisbane, Sydney–Cairns</td>
+          </tr>
+          <tr>
+            <td><strong>Boeing 777-300ER</strong></td>
+            <td>Widebody Twin</td>
+            <td>2x GE90-115B</td>
+            <td>905 km/h</td>
+            <td>Perth–Hong Kong, Darwin–South Korea</td>
+          </tr>
+          <tr>
+            <td><strong>Airbus A350</strong></td>
+            <td>Widebody Twin</td>
+            <td>2x Rolls-Royce Trent XWB</td>
+            <td>903 km/h</td>
+            <td>Perth–Hong Kong, Darwin–South Korea</td>
+          </tr>
+          <tr>
+            <td><strong>Airbus A380</strong></td>
+            <td>Double-Deck Widebody</td>
+            <td>4x Engine Alliance GP7200</td>
+            <td>903 km/h</td>
+            <td>Darwin–South Korea, Perth–Hong Kong</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+  
+  <footer>
+    <div class="footer-inner">
+      <div>&copy; 2026 Aboriginal Airways (ICAO: ABA &bull; Callsign: <strong>DREAMTIME</strong>). Spirit of the Australian Skies.</div>
+      <div class="footer-links">
+        <a href="airline.html">Home</a>
+        <a href="fleet.html">Our Fleet</a>
+        <a href="route.html">Our Routes</a>
+        <a href="facebook.html">Facebook Hub</a>
+        <a href="https://m.facebook.com/groups/116193569912072/" target="_blank" rel="noopener noreferrer">Official Facebook Group</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

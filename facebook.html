@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aboriginal Airways (ABA) | Official Facebook Group</title>
+  <style>
+    
+    :root {
+      --primary: #1c1917;
+      --secondary: #7c2d12;
+      --accent: #d97706;
+      --accent-hover: #b45309;
+      --ochre: #b91c1c;
+      --bg: #fafaf9;
+      --surface: #ffffff;
+      --text: #1c1917;
+      --muted: #57534e;
+      --border: #e7e5e4;
+      --fb: #1877f2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    header {
+      background-color: var(--primary);
+      color: #ffffff;
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-bottom: 4px solid var(--accent);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.16);
+    }
+    .brand {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-decoration: none;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .brand-tag {
+      background: var(--ochre);
+      color: #fef3c7;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.2rem 0.5rem;
+      border-radius: 5px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .brand span.highlight { color: #fbbf24; }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: #e7e5e4;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 0.4rem 0.65rem;
+      border-radius: 6px;
+      transition: background 0.2s, color 0.2s;
+    }
+    nav a:hover, nav a.active {
+      color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.14);
+    }
+    .fb-btn {
+      background-color: var(--fb);
+      color: #ffffff !important;
+      padding: 0.45rem 0.95rem;
+      border-radius: 6px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+    }
+    .fb-btn:hover {
+      background-color: #166fe5;
+    }
+    main { flex: 1; }
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 2.5rem 5%;
+    }
+    .btn {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #ffffff;
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn:hover { background-color: var(--accent-hover); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(28, 25, 23, 0.05);
+    }
+    .badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.5rem;
+    }
+    footer {
+      background-color: var(--primary);
+      color: #d6d3d1;
+      padding: 2rem 5%;
+      margin-top: 3rem;
+      font-size: 0.9rem;
+      border-top: 3px solid var(--ochre);
+    }
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-links {
+      display: flex;
+      gap: 1.25rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      color: #f5f5f4;
+      text-decoration: none;
+    }
+    .footer-links a:hover { text-decoration: underline; }
+
+    body { background-color: #f0f2f5; }
+    .fb-topbar {
+      background: #ffffff;
+      border-bottom: 1px solid #dddfe2;
+      padding: 0.75rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .fb-logo {
+      color: var(--fb);
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      text-decoration: none;
+    }
+    .back-airline {
+      background: #e4e6eb;
+      color: #050505;
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .back-airline:hover { background: #d8dadf; }
+    .profile-header {
+      background: #ffffff;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    }
+    .cover-photo {
+      max-width: 1020px;
+      margin: 0 auto;
+      height: 220px;
+      background: linear-gradient(120deg, #1c1917 0%, #7c2d12 55%, #d97706 100%);
+      border-bottom-left-radius: 12px;
+      border-bottom-right-radius: 12px;
+      display: flex;
+      align-items: flex-end;
+      padding: 1.5rem;
+      color: #ffffff;
+    }
+    .profile-bar {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .avatar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .avatar {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fbbf24;
+      border: 4px solid #ffffff;
+      margin-top: -42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      font-weight: 800;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    .fb-layout {
+      max-width: 1020px;
+      margin: 1.5rem auto;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 1.25rem;
+    }
+    @media (max-width: 820px) {
+      .fb-layout { grid-template-columns: 1fr; }
+    }
+    .fb-card {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 1.2rem;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+      margin-bottom: 1.25rem;
+    }
+    .post-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .post-mini-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fbbf24;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+    .post-actions {
+      border-top: 1px solid #e4e6eb;
+      margin-top: 0.9rem;
+      padding-top: 0.6rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .like-btn {
+      background: none;
+      border: none;
+      color: #65676b;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      text-decoration: none;
+    }
+    .like-btn:hover { background: #f0f2f5; }
+    .like-btn.liked { color: var(--fb); }
+  </style>
+</head>
+<body>
+  <div class="fb-topbar">
+    <a href="https://m.facebook.com/groups/116193569912072/" target="_blank" rel="noopener noreferrer" class="fb-logo">facebook</a>
+    <div style="display:flex;gap:0.6rem;">
+      <a href="https://m.facebook.com/groups/116193569912072/" target="_blank" rel="noopener noreferrer" class="fb-btn">Open Direct Group Link &#8599;</a>
+      <a href="airline.html" class="back-airline">&larr; Back to ABA Home</a>
+    </div>
+  </div>
+
+  <div class="profile-header">
+    <div class="cover-photo">
+      <div>
+        <div style="font-size:0.85rem;text-transform:uppercase;letter-spacing:1.2px;color:#fde68a;">ICAO: ABA &bull; Radio Callsign: DREAMTIME</div>
+        <div style="font-size:1.6rem;font-weight:800;">Aboriginal Airways Official Community Group</div>
+      </div>
+    </div>
+    <div class="profile-bar">
+      <div class="avatar-wrap">
+        <div class="avatar">ABA</div>
+        <div>
+          <h1 style="font-size:1.5rem;color:#050505;">Aboriginal Airways (ABA)</h1>
+          <p style="color:#65676b;font-size:0.9rem;font-weight:600;">Callsign: DREAMTIME &bull; Group ID: 116193569912072</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+        <a href="https://m.facebook.com/groups/116193569912072/" target="_blank" rel="noopener noreferrer" class="fb-btn" style="padding:0.65rem 1.15rem;font-size:0.95rem;">Join on Facebook &#8599;</a>
+        <a href="route.html" class="back-airline" style="display:inline-flex;align-items:center;">View Routes</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <div class="fb-layout">
+      <aside>
+        <div class="fb-card">
+          <h3 style="margin-bottom:0.75rem;color:#050505;">About This Group</h3>
+          <p style="font-size:0.93rem;color:#050505;margin-bottom:0.9rem;">Official community hub for <strong>Aboriginal Airways (ABA)</strong>, flying under callsign <strong>DREAMTIME</strong>.</p>
+          <ul style="list-style:none;font-size:0.9rem;color:#65676b;display:flex;flex-direction:column;gap:0.6rem;">
+            <li>&#128279; <a href="https://m.facebook.com/groups/116193569912072/" target="_blank" rel="noopener noreferrer" style="color:var(--fb);text-decoration:none;font-weight:600;word-break:break-all;">m.facebook.com/groups/116193569912072/</a></li>
+            <li>&#9992; Fleet: B737-700, B777-300ER, A350, A380</li>
+            <li>&#128506; Domestic: MEL–SYD, SYD–BNE, SYD–CNS</li>
+            <li>&#127759; International: PER–HKG, DRW–South Korea</li>
+          </ul>
+        </div>
+      </aside>
+
+      <section>
+        <div class="fb-card">
+          <div class="post-header">
+            <div class="post-mini-avatar">ABA</div>
+            <div>
+              <div style="font-weight:700;color:#050505;">Aboriginal Airways Operations (DREAMTIME)</div>
+              <div style="font-size:0.8rem;color:#65676b;">Pinned Announcement &bull; &#127758;</div>
+            </div>
+          </div>
+          <p style="font-size:0.95rem;color:#050505;">
+            Welcome to the official <strong>Aboriginal Airways (ABA)</strong> Facebook community! Join our live group at <a href="https://m.facebook.com/groups/116193569912072/" target="_blank" rel="noopener noreferrer" style="color:var(--fb);font-weight:600;">m.facebook.com/groups/116193569912072/</a> for crew dispatch updates, group flights, and liveries for our B737-700, B777-300ER, A350, and A380 fleet.
+          </p>
+          <div class="post-actions">
+            <button class="like-btn" onclick="toggleLike(this, 184)">&#128077; Like (184)</button>
+            <a href="https://m.facebook.com/groups/116193569912072/" target="_blank" rel="noopener noreferrer" class="like-btn">&#8599; Visit Facebook Group</a>
+          </div>
+        </div>
+
+        <div class="fb-card">
+          <div class="post-header">
+            <div class="post-mini-avatar">ABA</div>
+            <div>
+              <div style="font-weight:700;color:#050505;">Aboriginal Airways Operations (DREAMTIME)</div>
+              <div style="font-size:0.8rem;color:#65676b;">Route Dispatch &bull; &#127758;</div>
+            </div>
+          </div>
+          <p style="font-size:0.95rem;color:#050505;">
+            Current <strong>DREAMTIME</strong> network schedules are live: Melbourne to Sydney, Sydney to Brisbane, and Sydney to Cairns on the Boeing 737-700, plus international widebody sectors from Perth to Hong Kong and Darwin to South Korea on the B777-300ER, A350, and A380.
+          </p>
+          <div class="post-actions">
+            <button class="like-btn" onclick="toggleLike(this, 129)">&#128077; Like (129)</button>
+            <a href="route.html" class="like-btn">&#128506; View All 5 Routes</a>
+            <a href="fleet.html" class="like-btn">&#9992; View Fleet</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  
+  <footer>
+    <div class="footer-inner">
+      <div>&copy; 2026 Aboriginal Airways (ICAO: ABA &bull; Callsign: <strong>DREAMTIME</strong>). Spirit of the Australian Skies.</div>
+      <div class="footer-links">
+        <a href="airline.html">Home</a>
+        <a href="fleet.html">Our Fleet</a>
+        <a href="route.html">Our Routes</a>
+        <a href="facebook.html">Facebook Hub</a>
+        <a href="https://m.facebook.com/groups/116193569912072/" target="_blank" rel="noopener noreferrer">Official Facebook Group</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleLike(btn, baseCount) {
+      const liked = btn.classList.toggle('liked');
+      const count = liked ? baseCount + 1 : baseCount;
+      btn.innerHTML = `&#128077; ${liked ? 'Liked' : 'Like'} (${count})`;
+    }
+  </script>
+</body>
+</html>
